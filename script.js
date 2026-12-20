@@ -218,6 +218,17 @@
     startAutoplay();
   }
 
+  // Scroll to top cleanly (handles sticky header reliably)
+  document.querySelectorAll('.back-to-top, .brand').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (history.replaceState) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
+  });
+
   // Copy Email Button
   const copyBtn = document.getElementById('copy-email');
   if (copyBtn) {
