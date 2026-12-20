@@ -11,6 +11,7 @@ A clean, responsive, zero-build personal portfolio website showcasing my experie
 - **Featured Projects**: Filterable showcase (`All`, `GitHub`, `Web & API`, `ML & Mobile`)
 - **Technical & Soft Skills**: Grouped by Databases & APIs, Web & Scripting, Support/Infra/Monitoring, and Soft Skills
 - **Education, Certifications & Recognition**: B.S. in Computer Software Engineering (NUML), Siemens ProductCERT Hall of Thanks, HackerRank SQL Certificate (`715d1057a9bb`), B ICON volunteering, languages, and interests
+- **Recommendations**: All 9 received LinkedIn recommendations from colleagues, managers, and clients with direct links to verify on LinkedIn
 - **Contact**: Email (with one-click copy), LinkedIn, GitHub, and location
 
 ## Featured Projects
