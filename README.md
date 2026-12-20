@@ -2,15 +2,15 @@
 
 Live site: **[https://ahmadalisaim.github.io](https://ahmadalisaim.github.io)**
 
-A clean, responsive, zero-build personal portfolio website showcasing my experience as a **Technical Services & Support Engineer** and **Software Developer**, along with selected GitHub projects and technical skills.
+A clean, responsive, zero-build personal portfolio website showcasing my experience as a **Technical Support Engineer** and **Software Developer** based in **Utrecht, Netherlands**, along with selected GitHub projects, certifications, and technical skills.
 
 ## Sections
 
-- **About / Hero**: Introduction, location, social links, and key career highlights
-- **Work Experience**: Timeline covering Gomocha B.V., Dengage Global, and Freelance Web Development (Fiverr Level 2 Seller)
+- **About / Hero**: Introduction, location (Utrecht, Netherlands), social links, and key career highlights
+- **Work Experience**: Timeline covering Gomocha (`Feb 2023 – Present`), Multiloop Software Solutions (`Aug 2020 – Present`), dEngage (`Dec 2020 – Jul 2024`), Tech Demons (`Mar 2020 – Oct 2020`), and Freelance Web Development (Fiverr Level 2 Seller)
 - **Featured Projects**: Filterable showcase (`All`, `GitHub`, `Web & API`, `ML & Mobile`)
 - **Technical & Soft Skills**: Grouped by Databases & APIs, Web & Scripting, Support/Infra/Monitoring, and Soft Skills
-- **Education & Background**: B.S. in Software Engineering (NUML University), co-curricular robotics volunteering, languages, and interests
+- **Education, Certifications & Recognition**: B.S. in Computer Software Engineering (NUML), Siemens ProductCERT Hall of Thanks, HackerRank SQL Certificate (`715d1057a9bb`), B ICON volunteering, languages, and interests
 - **Contact**: Email (with one-click copy), LinkedIn, GitHub, and location
 
 ## Featured Projects
