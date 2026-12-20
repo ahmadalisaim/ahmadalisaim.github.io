@@ -102,6 +102,122 @@
     });
   }
 
+  // Recommendations Carousel
+  const recTrack = document.getElementById('rec-track');
+  const recPrev = document.getElementById('rec-prev');
+  const recNext = document.getElementById('rec-next');
+  const recDotsContainer = document.getElementById('rec-dots');
+
+  if (recTrack && recPrev && recNext && recDotsContainer) {
+    const cards = Array.from(recTrack.querySelectorAll('.rec-card'));
+    let autoplayTimer = null;
+
+    function getStep() {
+      if (!cards.length) return recTrack.clientWidth;
+      const gap = parseFloat(getComputedStyle(recTrack).gap) || 20;
+      return cards[0].getBoundingClientRect().width + gap;
+    }
+
+    function getMaxIndex() {
+      const step = getStep();
+      if (step <= 0) return 0;
+      const maxScroll = Math.max(0, recTrack.scrollWidth - recTrack.clientWidth);
+      return Math.round(maxScroll / step);
+    }
+
+    function getCurrentIndex() {
+      const step = getStep();
+      if (step <= 0) return 0;
+      return Math.min(getMaxIndex(), Math.max(0, Math.round(recTrack.scrollLeft / step)));
+    }
+
+    function goToIndex(idx) {
+      const maxIdx = getMaxIndex();
+      const clamped = Math.max(0, Math.min(maxIdx, idx));
+      recTrack.scrollTo({ left: clamped * getStep(), behavior: 'smooth' });
+    }
+
+    function buildDots() {
+      const count = getMaxIndex() + 1;
+      recDotsContainer.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.addEventListener('click', function () {
+          goToIndex(i);
+        });
+        recDotsContainer.appendChild(dot);
+      }
+      updateControls();
+    }
+
+    function updateControls() {
+      const idx = getCurrentIndex();
+      const maxIdx = getMaxIndex();
+      recPrev.disabled = idx <= 0;
+      recNext.disabled = idx >= maxIdx;
+
+      const dots = recDotsContainer.querySelectorAll('.carousel-dot');
+      dots.forEach(function (dot, i) {
+        const active = i === idx;
+        dot.classList.toggle('active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    recPrev.addEventListener('click', function () {
+      goToIndex(getCurrentIndex() - 1);
+    });
+
+    recNext.addEventListener('click', function () {
+      goToIndex(getCurrentIndex() + 1);
+    });
+
+    recTrack.addEventListener('scroll', function () {
+      window.requestAnimationFrame(updateControls);
+    }, { passive: true });
+
+    recTrack.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToIndex(getCurrentIndex() + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToIndex(getCurrentIndex() - 1);
+      }
+    });
+
+    window.addEventListener('resize', buildDots);
+
+    function startAutoplay() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      stopAutoplay();
+      autoplayTimer = setInterval(function () {
+        const idx = getCurrentIndex();
+        const maxIdx = getMaxIndex();
+        goToIndex(idx >= maxIdx ? 0 : idx + 1);
+      }, 6000);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    recTrack.addEventListener('mouseenter', stopAutoplay);
+    recTrack.addEventListener('mouseleave', startAutoplay);
+    recTrack.addEventListener('focusin', stopAutoplay);
+    recTrack.addEventListener('focusout', startAutoplay);
+
+    buildDots();
+    startAutoplay();
+  }
+
   // Copy Email Button
   const copyBtn = document.getElementById('copy-email');
   if (copyBtn) {
