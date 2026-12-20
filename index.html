@@ -1,130 +1,563 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Coming Soon 2</title>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-<!--===============================================================================================-->	
-	<link rel="icon" type="image/png" href="images/icons/favicon.ico"/>
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="vendor/bootstrap/css/bootstrap.min.css">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="fonts/font-awesome-4.7.0/css/font-awesome.min.css">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="vendor/animate/animate.css">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="vendor/select2/select2.min.css">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="css/util.css">
-	<link rel="stylesheet" type="text/css" href="css/main.css">
-<!--===============================================================================================-->
-	<script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
-<script>
-  window.OneSignal = window.OneSignal || [];
-  OneSignal.push(function() {
-    OneSignal.init({
-      appId: "41752a76-6e6e-466a-bb58-3a4352ca5086",
-    });
-  });
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Ali Saim — Technical Services &amp; Support Engineer</title>
+  <meta name="description" content="Personal portfolio of Ahmad Ali Saim, a Technical Services &amp; Support Engineer and Software Developer based in Hilversum, Netherlands. Specializing in SaaS support, SQL databases, API integrations, and web development." />
+  <meta name="author" content="Ahmad Ali Saim" />
+  <meta name="theme-color" content="#0f766e" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ahmadalisaim.github.io/" />
+  <meta property="og:title" content="Ahmad Ali Saim — Technical Services &amp; Support Engineer" />
+  <meta property="og:description" content="Portfolio featuring work experience in SaaS support, SQL &amp; API integrations, web development, and open-source GitHub projects." />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/60029838?v=4" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://ahmadalisaim.github.io/" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Set theme before paint to avoid flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 <body>
-	
-	<!--  -->
-	<div class="simpleslide100">
-		<div class="simpleslide100-item bg-img1" style="background-image: url('images/bg01.jpg');"></div>
-		<div class="simpleslide100-item bg-img1" style="background-image: url('images/bg02.jpg');"></div>
-		<div class="simpleslide100-item bg-img1" style="background-image: url('images/bg03.jpg');"></div>
-	</div>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-	<div class="size1 overlay1">
-		<!--  -->
-		<div class="size1 flex-col-c-m p-l-15 p-r-15 p-t-50 p-b-50">
-			<h3 class="l1-txt1 txt-center p-b-25">
-				Coming Soon
-			</h3>
+  <!-- Navbar -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span class="brand-name">Ahmad Ali Saim</span>
+      </a>
 
-			<p class="m2-txt1 txt-center p-b-48">
-				Something quite cool is coming soon
-			</p>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
 
-			<div class="flex-w flex-c-m cd100 p-b-33">
-				<div class="flex-col-c-m size2 bor1 m-l-15 m-r-15 m-b-20">
-					<span class="l2-txt1 p-b-9 days">35</span>
-					<span class="s2-txt1">Days</span>
-				</div>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
 
-				<div class="flex-col-c-m size2 bor1 m-l-15 m-r-15 m-b-20">
-					<span class="l2-txt1 p-b-9 hours">17</span>
-					<span class="s2-txt1">Hours</span>
-				</div>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
 
-				<div class="flex-col-c-m size2 bor1 m-l-15 m-r-15 m-b-20">
-					<span class="l2-txt1 p-b-9 minutes">50</span>
-					<span class="s2-txt1">Minutes</span>
-				</div>
+  <main id="main">
+    <!-- Hero / About -->
+    <section class="hero section" id="about">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content reveal">
+            <div class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              Hilversum, Netherlands · Technical Services &amp; Support Engineer
+            </div>
 
-				<div class="flex-col-c-m size2 bor1 m-l-15 m-r-15 m-b-20">
-					<span class="l2-txt1 p-b-9 seconds">39</span>
-					<span class="s2-txt1">Seconds</span>
-				</div>
-			</div>
+            <h1 class="hero-title">Ahmad Ali Saim</h1>
+            <p class="hero-role">Technical Services &amp; Support Engineer &amp; Software Developer</p>
+            <p class="hero-summary">
+              I aspire to grow at an individual and professional level. Experienced software engineer
+              with a demonstrated history in IT support, SaaS application management, SQL databases,
+              API integrations, and full-stack web development.
+            </p>
 
-			<form class="w-full flex-w flex-c-m validate-form">
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">View Projects</a>
+              <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
 
-				<div class="wrap-input100 validate-input where1" data-validate = "Valid email is required: ex@abc.xyz">
-					<input class="input100 placeholder0 s2-txt2" type="text" name="email" placeholder="Enter Email Address">
-					<span class="focus-input100"></span>
-				</div>
-				
-				
-				<button class="flex-c-m size3 s2-txt3 how-btn1 trans-04 where1">
-					Subscribe
-				</button>
-			</form>
-		</div>
-	</div>
+            <div class="social-row" aria-label="Social links">
+              <a href="https://github.com/ahmadalisaim" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub profile" title="GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.99 3.23 9.22 7.72 10.72.56.1.77-.24.77-.54 0-.27-.01-1.15-.02-2.09-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.7 10.7 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.64 5.31-5.16 5.59.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54 4.48-1.5 7.71-5.73 7.71-10.72C23.25 5.48 18.27.5 12 .5z"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/ahmadalisaim/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn profile" title="LinkedIn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:ahmadalisaimnl@gmail.com" class="social-link" aria-label="Email Ahmad Ali Saim" title="Email">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-10 5L2 7"></path>
+                </svg>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
 
+          <div class="hero-media reveal">
+            <div class="avatar-frame">
+              <img
+                src="https://avatars.githubusercontent.com/u/60029838?v=4"
+                alt="Portrait of Ahmad Ali Saim"
+                class="avatar-img"
+                width="260"
+                height="260"
+                loading="eager"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="avatar-fallback" aria-hidden="true">AS</div>
+            </div>
+          </div>
+        </div>
 
+        <!-- Impact Metrics -->
+        <div class="metrics-bar reveal" aria-label="Career highlights">
+          <div class="metric-item">
+            <span class="metric-value">6+ Years</span>
+            <span class="metric-label">IT Support &amp; Web Dev</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">1,000+</span>
+            <span class="metric-label">Websites Troubleshot</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">400+</span>
+            <span class="metric-label">5-Star Fiverr Reviews</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">+20%</span>
+            <span class="metric-label">Campaign Conversion Lift</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-	
+    <!-- Experience -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Career</span>
+          <h2 class="section-title">Work Experience</h2>
+          <p class="section-subtitle">Supporting enterprise SaaS platforms, global clients, and custom web infrastructure.</p>
+        </div>
 
-<!--===============================================================================================-->	
-	<script src="vendor/jquery/jquery-3.2.1.min.js"></script>
-<!--===============================================================================================-->
-	<script src="vendor/bootstrap/js/popper.js"></script>
-	<script src="vendor/bootstrap/js/bootstrap.min.js"></script>
-<!--===============================================================================================-->
-	<script src="vendor/select2/select2.min.js"></script>
-<!--===============================================================================================-->
-	<script src="vendor/countdowntime/moment.min.js"></script>
-	<script src="vendor/countdowntime/moment-timezone.min.js"></script>
-	<script src="vendor/countdowntime/moment-timezone-with-data.min.js"></script>
-	<script src="vendor/countdowntime/countdowntime.js"></script>
-	<script>
-		$('.cd100').countdown100({
-			/*Set Endtime here*/
-			/*Endtime must be > current time*/
-			endtimeYear: 0,
-			endtimeMonth: 0,
-			endtimeDate: 35,
-			endtimeHours: 18,
-			endtimeMinutes: 0,
-			endtimeSeconds: 0,
-			timeZone: "" 
-			// ex:  timeZone: "America/New_York"
-			//go to " http://momentjs.com/timezone/ " to get timezone
-		});
-	</script>
-<!--===============================================================================================-->
-	<script src="vendor/tilt/tilt.jquery.min.js"></script>
-	<script >
-		$('.js-tilt').tilt({
-			scale: 1.1
-		})
-	</script>
-<!--===============================================================================================-->
-	<script src="js/main.js"></script>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="card timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="job-title">Support Engineer</h3>
+                  <p class="job-company">Gomocha B.V. <span class="job-location">· Netherlands</span></p>
+                </div>
+                <span class="job-date">Jan 2023 – Present</span>
+              </div>
+              <ul class="job-bullets">
+                <li>Working closely with customers to resolve concerns, troubleshoot issues, and advise practical solutions.</li>
+                <li>Performing weekly application management and server health checks to maintain reliability.</li>
+                <li>Working with databases and APIs to assist customers with third-party integrations.</li>
+                <li>Providing end-to-end support for user queries across the FMP360 SaaS platform.</li>
+              </ul>
+            </div>
+          </article>
 
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="card timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="job-title">Technical Services &amp; HTML Support Engineer (L2)</h3>
+                  <p class="job-company">Dengage Global</p>
+                </div>
+                <span class="job-date">Nov 2020 – Dec 2022</span>
+              </div>
+              <ul class="job-bullets">
+                <li>Delivered global L2 technical support for clients across the US, Europe, Brazil, Turkey, Russia, and Pakistan.</li>
+                <li>Investigated and debugged complex production issues using SQL databases.</li>
+                <li>Collaborated cross-functionally with marketing, product, and design teams to launch campaigns, amplifying conversion rate to 20%.</li>
+                <li>Resolved software system tickets end-to-end via Zoho Desk and remote access sessions.</li>
+                <li>Created SOPs for major and minor troubleshooting scenarios and monitored system logs with Graylog and Zabbix.</li>
+                <li>Fixed HTML, CSS, and JavaScript issues in dynamic client email templates.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="card timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="job-title">Freelance Web Developer &amp; Support Manager</h3>
+                  <p class="job-company">Fiverr <span class="job-location">· Level 2 Seller</span></p>
+                </div>
+                <span class="job-date">Jan 2018 – Present</span>
+              </div>
+              <ul class="job-bullets">
+                <li>Earned 400+ five-star ratings and reviews delivering solutions and ongoing client support.</li>
+                <li>Troubleshot and fixed 1,000+ websites covering hosting, DNS, cPanel, website security, SSL, and WordPress issues.</li>
+                <li>Helped businesses establish and grow their online presence through custom web development and technical support.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Portfolio</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Selected open-source repositories, browser tools, APIs, and personal builds.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="github" role="tab" aria-selected="false">GitHub</button>
+          <button type="button" class="filter-btn" data-filter="web-api" role="tab" aria-selected="false">Web &amp; API</button>
+          <button type="button" class="filter-btn" data-filter="ml-mobile" role="tab" aria-selected="false">ML &amp; Mobile</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card project-card reveal" data-categories="github web-api">
+            <div class="project-top">
+              <span class="project-badge">Featured Extension</span>
+              <div class="project-links">
+                <a href="https://github.com/ahmadalisaim/Distraction-Control" target="_blank" rel="noopener noreferrer" aria-label="Distraction Control GitHub repository" title="Source code">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.99 3.23 9.22 7.72 10.72.56.1.77-.24.77-.54 0-.27-.01-1.15-.02-2.09-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.7 10.7 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.64 5.31-5.16 5.59.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54 4.48-1.5 7.71-5.73 7.71-10.72C23.25 5.48 18.27.5 12 .5z"/></svg>
+                </a>
+                <a href="https://ahmadalisaim.github.io/Distraction-Control/" target="_blank" rel="noopener noreferrer" aria-label="Distraction Control live site" title="Live site">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Distraction Control</h3>
+            <p class="project-desc">
+              A Manifest V3 Chrome extension inspired by Safari's Hide Distracting Items. Includes
+              click-to-hide with particle dissolve animation, per-site persistence, Undo, Auto-Hide
+              for cookie banners, modals, and chat widgets, plus ad-redirect blocking.
+            </p>
+            <div class="tag-list">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Chrome MV3</span>
+              <span class="tag">Shadow DOM</span>
+              <span class="tag">CSS</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-categories="github">
+            <div class="project-top">
+              <span class="project-badge">GitHub Repo</span>
+              <div class="project-links">
+                <a href="https://github.com/ahmadalisaim/python-data-scrap" target="_blank" rel="noopener noreferrer" aria-label="Hotels Data Scraper GitHub repository" title="Source code">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.99 3.23 9.22 7.72 10.72.56.1.77-.24.77-.54 0-.27-.01-1.15-.02-2.09-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.7 10.7 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.64 5.31-5.16 5.59.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54 4.48-1.5 7.71-5.73 7.71-10.72C23.25 5.48 18.27.5 12 .5z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Hotels Data Scraper</h3>
+            <p class="project-desc">
+              Python automation script that scrapes structured hotel listings and exports clean,
+              ready-to-analyze datasets into both CSV and Excel spreadsheet formats.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Web Scraping</span>
+              <span class="tag">CSV / XLSX</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-categories="github web-api">
+            <div class="project-top">
+              <span class="project-badge">Live Demo</span>
+              <div class="project-links">
+                <a href="https://github.com/ahmadalisaim/weather-app" target="_blank" rel="noopener noreferrer" aria-label="Weather Forecast App GitHub repository" title="Source code">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.99 3.23 9.22 7.72 10.72.56.1.77-.24.77-.54 0-.27-.01-1.15-.02-2.09-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.7 10.7 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.64 5.31-5.16 5.59.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54 4.48-1.5 7.71-5.73 7.71-10.72C23.25 5.48 18.27.5 12 .5z"/></svg>
+                </a>
+                <a href="https://currentweatherforecast.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Weather Forecast App live demo" title="Live demo">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Weather Forecast App</h3>
+            <p class="project-desc">
+              Responsive weather forecast web application fetching real-time conditions with vanilla
+              JavaScript, HTML5, and CSS3, deployed on Netlify.
+            </p>
+            <div class="tag-list">
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Weather API</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-categories="web-api">
+            <div class="project-top">
+              <span class="project-badge">API Project</span>
+            </div>
+            <h3 class="project-title">Crypto News API</h3>
+            <p class="project-desc">
+              RESTful JSON API aggregating Bitcoin and cryptocurrency news across multiple websites
+              using Node.js, Axios, and Cheerio for web scraping, deployed on Heroku cloud hosting.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Node.js</span>
+              <span class="tag">Axios</span>
+              <span class="tag">Cheerio</span>
+              <span class="tag">REST API</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-categories="github ml-mobile">
+            <div class="project-top">
+              <span class="project-badge">Final Year Project</span>
+              <div class="project-links">
+                <a href="https://github.com/ahmadalisaim/Navigation-drawer-FYP" target="_blank" rel="noopener noreferrer" aria-label="Smart Eye Care System GitHub repository" title="Source code">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.99 3.23 9.22 7.72 10.72.56.1.77-.24.77-.54 0-.27-.01-1.15-.02-2.09-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.7 10.7 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.64 5.31-5.16 5.59.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54 4.48-1.5 7.71-5.73 7.71-10.72C23.25 5.48 18.27.5 12 .5z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Smart Eye Care System</h3>
+            <p class="project-desc">
+              Four-person team project building an Android application that detects eye diseases
+              using machine learning, structured with an activity-based navigation drawer architecture.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Android</span>
+              <span class="tag">Java</span>
+              <span class="tag">Machine Learning</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-categories="web-api">
+            <div class="project-top">
+              <span class="project-badge">Full-Stack Web</span>
+            </div>
+            <h3 class="project-title">E-Commerce Web Platform</h3>
+            <p class="project-desc">
+              Full-stack e-commerce website built with PHP, HTML5, CSS3, and JavaScript, connected
+              to a MySQL database and deployed on a local server using XAMPP.
+            </p>
+            <div class="tag-list">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML5 / CSS3</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-footer reveal">
+          <a href="https://github.com/ahmadalisaim?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            View all repositories on GitHub
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">Technical &amp; Soft Skills</h2>
+          <p class="section-subtitle">Tools, databases, and engineering practices I work with daily.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-card reveal">
+            <h3 class="skill-group-title">Databases &amp; APIs</h3>
+            <div class="tag-list">
+              <span class="tag">SQL</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">MariaDB</span>
+              <span class="tag">MSSQL</span>
+              <span class="tag">REST API</span>
+              <span class="tag">JSON</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <h3 class="skill-group-title">Web &amp; Scripting</h3>
+            <div class="tag-list">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">EJS</span>
+              <span class="tag">WordPress</span>
+              <span class="tag">PHP</span>
+              <span class="tag">Python</span>
+              <span class="tag">Bash</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <h3 class="skill-group-title">Support, Infra &amp; Monitoring</h3>
+            <div class="tag-list">
+              <span class="tag">Zoho Desk</span>
+              <span class="tag">Jira</span>
+              <span class="tag">cPanel</span>
+              <span class="tag">DNS</span>
+              <span class="tag">SSL &amp; Web Security</span>
+              <span class="tag">Graylog</span>
+              <span class="tag">Zabbix</span>
+              <span class="tag">XAMPP</span>
+              <span class="tag">Troubleshooting &amp; Debugging</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <h3 class="skill-group-title">Soft Skills</h3>
+            <div class="tag-list">
+              <span class="tag">Analytical Thinking</span>
+              <span class="tag">Problem Solving</span>
+              <span class="tag">Strong Communication</span>
+              <span class="tag">Adaptability</span>
+              <span class="tag">Interpersonal Skills</span>
+              <span class="tag">Self-Motivation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Background -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Background</span>
+          <h2 class="section-title">Education &amp; Activities</h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="card edu-card reveal">
+            <span class="project-badge">Education</span>
+            <h3 class="edu-title">B.S. in Software Engineering</h3>
+            <p class="edu-meta">NUML University, Islamabad · Sep 2016 – Sep 2020</p>
+            <p class="edu-desc">
+              Built a strong foundation in software engineering, database systems, web technologies,
+              and collaborative project development.
+            </p>
+          </div>
+
+          <div class="card edu-card reveal">
+            <span class="project-badge">Co-Curricular</span>
+            <h3 class="edu-title">Elementary Robotics Workshop</h3>
+            <p class="edu-meta">Engineering for Kids Program</p>
+            <p class="edu-desc">
+              Volunteered and managed social responsibilities for a hands-on robotics workshop
+              introducing elementary students to engineering fundamentals.
+            </p>
+          </div>
+
+          <div class="card edu-card reveal">
+            <span class="project-badge">Languages</span>
+            <ul class="detail-list">
+              <li><strong>English</strong> — Full Professional Proficiency</li>
+              <li><strong>Urdu / Hindi</strong> — Native or Bilingual Proficiency</li>
+            </ul>
+          </div>
+
+          <div class="card edu-card reveal">
+            <span class="project-badge">Interests</span>
+            <div class="tag-list">
+              <span class="tag">Travel</span>
+              <span class="tag">Pet Keeping</span>
+              <span class="tag">FPS Games</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="card contact-card reveal">
+          <div class="contact-info">
+            <span class="section-eyebrow">Contact</span>
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="section-subtitle">
+              Whether you have a technical question, want to discuss SaaS support or web engineering,
+              or just want to say hello, feel free to reach out.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <div class="contact-email-row">
+                <a href="mailto:ahmadalisaimnl@gmail.com" class="contact-value">ahmadalisaimnl@gmail.com</a>
+                <button type="button" class="copy-btn" id="copy-email" data-email="ahmadalisaimnl@gmail.com" aria-label="Copy email address">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Hilversum, Netherlands</span>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/ahmadalisaim/" target="_blank" rel="noopener noreferrer" class="contact-value">linkedin.com/in/ahmadalisaim</a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/ahmadalisaim" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/ahmadalisaim</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Ahmad Ali Saim. All rights reserved.</p>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

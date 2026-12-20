@@ -1,5 +1,48 @@
-# Github Pages
-Personal Website
+# Ahmad Ali Saim — Personal Portfolio Website
 
-Link:
-http://ahmadalisaim.me
+Live site: **[https://ahmadalisaim.github.io](https://ahmadalisaim.github.io)**
+
+A clean, responsive, zero-build personal portfolio website showcasing my experience as a **Technical Services & Support Engineer** and **Software Developer**, along with selected GitHub projects and technical skills.
+
+## Sections
+
+- **About / Hero**: Introduction, location, social links, and key career highlights
+- **Work Experience**: Timeline covering Gomocha B.V., Dengage Global, and Freelance Web Development (Fiverr Level 2 Seller)
+- **Featured Projects**: Filterable showcase (`All`, `GitHub`, `Web & API`, `ML & Mobile`)
+- **Technical & Soft Skills**: Grouped by Databases & APIs, Web & Scripting, Support/Infra/Monitoring, and Soft Skills
+- **Education & Background**: B.S. in Software Engineering (NUML University), co-curricular robotics volunteering, languages, and interests
+- **Contact**: Email (with one-click copy), LinkedIn, GitHub, and location
+
+## Featured Projects
+
+| Project | Description | Tech Stack | Links |
+| --- | --- | --- | --- |
+| **Distraction Control** | Manifest V3 Chrome extension to hide popups, cookie banners, chat widgets, and block ad redirects | JavaScript, Chrome MV3, Shadow DOM, CSS | [Live Site](https://ahmadalisaim.github.io/Distraction-Control/) · [GitHub](https://github.com/ahmadalisaim/Distraction-Control) |
+| **Hotels Data Scraper** | Python script for scraping structured hotel data and exporting CSV/Excel files | Python, Web Scraping, CSV / XLSX | [GitHub](https://github.com/ahmadalisaim/python-data-scrap) |
+| **Weather Forecast App** | Responsive web app displaying real-time weather forecasts | JavaScript, HTML5, CSS3, Weather API | [Live Demo](https://currentweatherforecast.netlify.app/) · [GitHub](https://github.com/ahmadalisaim/weather-app) |
+| **Crypto News API** | RESTful JSON API scraping Bitcoin and crypto news across websites | Node.js, Axios, Cheerio, REST API | — |
+| **Smart Eye Care System** | Team final-year Android application detecting eye diseases using ML | Android, Java, Machine Learning | [GitHub](https://github.com/ahmadalisaim/Navigation-drawer-FYP) |
+| **E-Commerce Web Platform** | Full-stack e-commerce site connected to a MySQL database via XAMPP | PHP, MySQL, JavaScript, HTML5 / CSS3 | — |
+
+## Tech Stack
+
+- **HTML5** (semantic markup & accessibility)
+- **CSS3** (custom properties, CSS Grid/Flexbox, light/dark theme support, responsive layout, print styles)
+- **Vanilla JavaScript** (theme persistence, category filtering, scroll-spy nav, mobile menu, reveal animations, clipboard copy)
+- **GitHub Pages** (static hosting directly from `master` with `.nojekyll`)
+
+## Local Preview
+
+No build step or package installation is required. Open `index.html` directly in your browser, or serve the folder locally:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+## Contact
+
+- **Email**: [ahmadalisaimnl@gmail.com](mailto:ahmadalisaimnl@gmail.com)
+- **LinkedIn**: [linkedin.com/in/ahmadalisaim](https://www.linkedin.com/in/ahmadalisaim/)
+- **GitHub**: [github.com/ahmadalisaim](https://github.com/ahmadalisaim)
