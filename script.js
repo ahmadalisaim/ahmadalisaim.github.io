@@ -469,6 +469,273 @@
     });
   });
 
+  // Accent Color Switcher
+  const accentToggle = document.getElementById('accent-toggle');
+  const accentMenu = document.getElementById('accent-menu');
+  const accentSwatches = document.querySelectorAll('.accent-swatch');
+
+  function setAccent(val) {
+    document.documentElement.setAttribute('data-accent', val);
+    localStorage.setItem('accent', val);
+    accentSwatches.forEach(function (sw) {
+      sw.classList.toggle('active', sw.getAttribute('data-accent-val') === val);
+    });
+  }
+
+  setAccent(localStorage.getItem('accent') || 'teal');
+
+  if (accentToggle && accentMenu) {
+    accentToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const open = accentMenu.classList.toggle('open');
+      accentToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    accentSwatches.forEach(function (sw) {
+      sw.addEventListener('click', function () {
+        setAccent(sw.getAttribute('data-accent-val'));
+        accentMenu.classList.remove('open');
+        accentToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!accentMenu.contains(e.target) && e.target !== accentToggle) {
+        accentMenu.classList.remove('open');
+        accentToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Interactive Contact Form (mailto fallback + optional Formspree/Web3Forms endpoint)
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    const nameInput = document.getElementById('cf-name');
+    const emailInput = document.getElementById('cf-email');
+    const msgInput = document.getElementById('cf-message');
+    const nameErr = document.getElementById('cf-name-error');
+    const emailErr = document.getElementById('cf-email-error');
+    const msgErr = document.getElementById('cf-message-error');
+    const statusEl = document.getElementById('cf-status');
+    const submitBtn = document.getElementById('cf-submit');
+
+    function validateField(input, errEl, checkFn, message) {
+      const ok = checkFn(input.value.trim());
+      input.classList.toggle('invalid', !ok);
+      errEl.textContent = ok ? '' : message;
+      return ok;
+    }
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      statusEl.className = 'form-status';
+      statusEl.textContent = '';
+
+      const vName = validateField(nameInput, nameErr, function (v) { return v.length >= 2; }, 'Please enter your name.');
+      const vEmail = validateField(emailInput, emailErr, function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, 'Please enter a valid email address.');
+      const vMsg = validateField(msgInput, msgErr, function (v) { return v.length >= 10; }, 'Please write at least 10 characters.');
+
+      if (!vName || !vEmail || !vMsg) return;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = msgInput.value.trim();
+      const endpoint = (contactForm.getAttribute('data-form-endpoint') || '').trim();
+
+      if (endpoint) {
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'Sending...';
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name: name, email: email, message: message })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('Request failed');
+            statusEl.className = 'form-status success';
+            statusEl.textContent = 'Thanks ' + name + '! Your message has been sent.';
+            contactForm.reset();
+          })
+          .catch(function () {
+            statusEl.className = 'form-status error';
+            statusEl.textContent = 'Could not send right now. Please email ahmadalisaim@outlook.com directly.';
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.querySelector('span').textContent = 'Send Message';
+          });
+        return;
+      }
+
+      // Zero-backend mailto draft + copy helper
+      const subject = encodeURIComponent('Portfolio Inquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = 'mailto:ahmadalisaim@outlook.com?subject=' + subject + '&body=' + body;
+
+      const formatted = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+      statusEl.className = 'form-status success';
+      statusEl.innerHTML = 'Opening your email app with a ready draft to <strong>ahmadalisaim@outlook.com</strong>.<br/><button type="button" class="copy-btn form-copy-msg">Copy message</button>';
+      const copyMsgBtn = statusEl.querySelector('.form-copy-msg');
+      if (copyMsgBtn) {
+        copyMsgBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(formatted).catch(function () { fallbackCopy(formatted); });
+          } else {
+            fallbackCopy(formatted);
+          }
+          copyMsgBtn.textContent = 'Message copied!';
+          copyMsgBtn.classList.add('copied');
+        });
+      }
+    });
+  }
+
+  // Command Palette (Ctrl+K / Cmd+K)
+  const cmdBackdrop = document.getElementById('cmd-backdrop');
+  const cmdTrigger = document.getElementById('cmd-trigger');
+  const cmdInput = document.getElementById('cmd-input');
+  const cmdList = document.getElementById('cmd-list');
+
+  if (cmdBackdrop && cmdInput && cmdList) {
+    let selectedIndex = 0;
+    let filteredCommands = [];
+
+    const commands = [
+      { group: 'Navigate', label: 'About / Hero', hint: '#about', action: function () { document.getElementById('about').scrollIntoView({ behavior: 'smooth' }); } },
+      { group: 'Navigate', label: 'Work Experience', hint: '#experience', action: function () { document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }); } },
+      { group: 'Navigate', label: 'Featured Projects', hint: '#projects', action: function () { document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }); } },
+      { group: 'Navigate', label: 'Skills', hint: '#skills', action: function () { document.getElementById('skills').scrollIntoView({ behavior: 'smooth' }); } },
+      { group: 'Navigate', label: 'Education & Certifications', hint: '#education', action: function () { document.getElementById('education').scrollIntoView({ behavior: 'smooth' }); } },
+      { group: 'Navigate', label: 'Recommendations', hint: '#recommendations', action: function () { document.getElementById('recommendations').scrollIntoView({ behavior: 'smooth' }); } },
+      { group: 'Navigate', label: 'Contact Form', hint: '#contact', action: function () { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); } },
+      { group: 'Projects', label: 'Filter: All Projects', hint: 'show all', action: function () { jumpAndFilter('all'); } },
+      { group: 'Projects', label: 'Filter: GitHub Repos', hint: 'github', action: function () { jumpAndFilter('github'); } },
+      { group: 'Projects', label: 'Filter: Web & API', hint: 'web-api', action: function () { jumpAndFilter('web-api'); } },
+      { group: 'Projects', label: 'Filter: ML & Mobile', hint: 'ml-mobile', action: function () { jumpAndFilter('ml-mobile'); } },
+      { group: 'Theme & Accent', label: 'Toggle Light / Dark Mode', hint: 'theme', action: function () { if (themeToggle) themeToggle.click(); } },
+      { group: 'Theme & Accent', label: 'Accent: Teal', hint: 'default', action: function () { setAccent('teal'); } },
+      { group: 'Theme & Accent', label: 'Accent: Blue', hint: 'color', action: function () { setAccent('blue'); } },
+      { group: 'Theme & Accent', label: 'Accent: Emerald', hint: 'color', action: function () { setAccent('emerald'); } },
+      { group: 'Theme & Accent', label: 'Accent: Amber', hint: 'color', action: function () { setAccent('amber'); } },
+      { group: 'Actions & Links', label: 'Copy Email Address', hint: 'ahmadalisaim@outlook.com', action: function () { if (copyBtn) copyBtn.click(); else fallbackCopy('ahmadalisaim@outlook.com'); } },
+      { group: 'Actions & Links', label: 'Scroll to Top', hint: 'top', action: function () { window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      { group: 'Actions & Links', label: 'Open GitHub Profile', hint: 'external', action: function () { window.open('https://github.com/ahmadalisaim', '_blank', 'noopener,noreferrer'); } },
+      { group: 'Actions & Links', label: 'Open LinkedIn Profile', hint: 'external', action: function () { window.open('https://www.linkedin.com/in/ahmadalisaim/', '_blank', 'noopener,noreferrer'); } },
+      { group: 'Actions & Links', label: 'Siemens Hall of Thanks', hint: 'external', action: function () { window.open('https://new.siemens.com/global/en/products/services/cert/hall-of-thanks.html', '_blank', 'noopener,noreferrer'); } }
+    ];
+
+    function jumpAndFilter(filter) {
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+      const targetBtn = document.querySelector('.filter-btn[data-filter="' + filter + '"]');
+      if (targetBtn) targetBtn.click();
+    }
+
+    function renderCommands(query) {
+      const q = (query || '').trim().toLowerCase();
+      filteredCommands = commands.filter(function (cmd) {
+        return !q || cmd.label.toLowerCase().includes(q) || cmd.group.toLowerCase().includes(q) || cmd.hint.toLowerCase().includes(q);
+      });
+      selectedIndex = 0;
+      cmdList.innerHTML = '';
+
+      if (!filteredCommands.length) {
+        cmdList.innerHTML = '<div class="cmd-empty">No commands match "' + q.replace(/[<>&"]/g, '') + '"</div>';
+        return;
+      }
+
+      let lastGroup = '';
+      filteredCommands.forEach(function (cmd, idx) {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const groupEl = document.createElement('div');
+          groupEl.className = 'cmd-group-label';
+          groupEl.textContent = lastGroup;
+          cmdList.appendChild(groupEl);
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item' + (idx === selectedIndex ? ' selected' : '');
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('data-idx', String(idx));
+        btn.innerHTML = '<span>' + cmd.label + '</span><span class="cmd-item-hint">' + cmd.hint + '</span>';
+        btn.addEventListener('click', function () {
+          closePalette();
+          cmd.action();
+        });
+        btn.addEventListener('mouseenter', function () {
+          selectedIndex = idx;
+          updateSelected();
+        });
+        cmdList.appendChild(btn);
+      });
+    }
+
+    function updateSelected() {
+      const items = cmdList.querySelectorAll('.cmd-item');
+      items.forEach(function (el, idx) {
+        const active = idx === selectedIndex;
+        el.classList.toggle('selected', active);
+        if (active) el.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    function openPalette() {
+      cmdBackdrop.hidden = false;
+      cmdInput.value = '';
+      renderCommands('');
+      setTimeout(function () { cmdInput.focus(); }, 20);
+    }
+
+    function closePalette() {
+      cmdBackdrop.hidden = true;
+    }
+
+    if (cmdTrigger) cmdTrigger.addEventListener('click', openPalette);
+
+    cmdBackdrop.addEventListener('click', function (e) {
+      if (e.target === cmdBackdrop) closePalette();
+    });
+
+    cmdInput.addEventListener('input', function () {
+      renderCommands(cmdInput.value);
+    });
+
+    cmdInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filteredCommands.length) {
+          selectedIndex = (selectedIndex + 1) % filteredCommands.length;
+          updateSelected();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filteredCommands.length) {
+          selectedIndex = (selectedIndex - 1 + filteredCommands.length) % filteredCommands.length;
+          updateSelected();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (filteredCommands[selectedIndex]) {
+          const action = filteredCommands[selectedIndex].action;
+          closePalette();
+          action();
+        }
+      } else if (e.key === 'Escape') {
+        closePalette();
+      }
+    });
+
+    window.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdBackdrop.hidden) openPalette();
+        else closePalette();
+      } else if (e.key === 'Escape' && !cmdBackdrop.hidden) {
+        closePalette();
+      }
+    });
+  }
+
   // Copy Email Button
   const copyBtn = document.getElementById('copy-email');
   if (copyBtn) {
