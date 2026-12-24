@@ -235,6 +235,113 @@
     });
   }
 
+  // Custom Cursor, Ambient Page Spotlight & Click Effects (desktop fine pointers)
+  const cursorDot = document.getElementById('cursor-dot');
+  const cursorRing = document.getElementById('cursor-ring');
+  const pageSpotlight = document.getElementById('page-spotlight');
+
+  if (supportsHover && !reducedMotion && cursorDot && cursorRing) {
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let visible = false;
+
+    document.body.classList.add('custom-cursor-enabled');
+
+    window.addEventListener('mousemove', function (e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top = mouseY + 'px';
+
+      if (pageSpotlight) {
+        pageSpotlight.style.setProperty('--page-x', mouseX + 'px');
+        pageSpotlight.style.setProperty('--page-y', mouseY + 'px');
+      }
+
+      if (!visible) {
+        visible = true;
+        ringX = mouseX;
+        ringY = mouseY;
+        cursorDot.style.opacity = '1';
+        cursorRing.style.opacity = '1';
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', function () {
+      visible = false;
+      cursorDot.style.opacity = '0';
+      cursorRing.style.opacity = '0';
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    requestAnimationFrame(animateRing);
+
+    // Expand ring on interactive elements
+    const interactiveSelector = 'a, button, .card, .tag, .filter-btn, .carousel-btn, .carousel-dot';
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest(interactiveSelector)) {
+        cursorRing.classList.add('hovering');
+      }
+    });
+    document.addEventListener('mouseout', function (e) {
+      if (e.target.closest(interactiveSelector)) {
+        cursorRing.classList.remove('hovering');
+      }
+    });
+
+    // Click press + ripple + micro-spark burst
+    window.addEventListener('mousedown', function () {
+      cursorRing.classList.add('clicking');
+    });
+    window.addEventListener('mouseup', function () {
+      cursorRing.classList.remove('clicking');
+    });
+
+    window.addEventListener('click', function (e) {
+      const ripple = document.createElement('span');
+      ripple.className = 'click-ripple';
+      ripple.style.left = e.clientX + 'px';
+      ripple.style.top = e.clientY + 'px';
+      document.body.appendChild(ripple);
+      setTimeout(function () { ripple.remove(); }, 600);
+
+      const sparkCount = 6;
+      for (let i = 0; i < sparkCount; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'click-spark';
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.4 - 0.2);
+        const dist = 24 + Math.random() * 18;
+        spark.style.left = e.clientX + 'px';
+        spark.style.top = e.clientY + 'px';
+        spark.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+        spark.style.setProperty('--dy', (Math.sin(angle) * dist).toFixed(1) + 'px');
+        document.body.appendChild(spark);
+        setTimeout(function () { spark.remove(); }, 600);
+      }
+    });
+
+    // Subtle Magnetic Pull on Primary Buttons
+    document.querySelectorAll('.btn, .carousel-btn').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
+        btn.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () {
+        btn.style.transform = '';
+      });
+    });
+  }
+
   // Recommendations Carousel
   const recTrack = document.getElementById('rec-track');
   const recPrev = document.getElementById('rec-prev');
