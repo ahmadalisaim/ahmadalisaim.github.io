@@ -36,6 +36,7 @@
   </script>
 </head>
 <body id="top">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- Navbar -->
@@ -85,7 +86,12 @@
   <main id="main">
     <!-- Hero / About -->
     <section class="hero section" id="about">
-      <div class="container">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-grid-pattern"></div>
+      </div>
+      <div class="container hero-container">
         <div class="hero-grid">
           <div class="hero-content reveal">
             <div class="status-badge">
@@ -94,7 +100,10 @@
             </div>
 
             <h1 class="hero-title">Ahmad Ali Saim</h1>
-            <p class="hero-role">Technical Support Engineer · SaaS · JavaScript · SQL · Node.js</p>
+            <p class="hero-role">
+              <span class="hero-role-static">Technical Support Engineer · </span>
+              <span class="typed-role" id="typed-role" data-words="SaaS Platforms,SQL &amp; Databases,REST API Integrations,JavaScript &amp; Node.js,Web Troubleshooting">SaaS Platforms</span><span class="typed-cursor" aria-hidden="true">|</span>
+            </p>
             <p class="hero-summary">
               I aspire to grow at an individual and professional level. Experienced software engineer
               with a demonstrated history in technical support, SaaS application management, SQL
@@ -147,21 +156,17 @@
 
         <!-- Impact Metrics -->
         <div class="metrics-bar reveal" aria-label="Career highlights">
-          <div class="metric-item">
-            <span class="metric-value">6+ Years</span>
+          <div class="metric-item card-glow">
+            <span class="metric-value" data-count="6" data-suffix="+ Years">6+ Years</span>
             <span class="metric-label">IT Support &amp; Web Dev</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-value">1,000+</span>
+          <div class="metric-item card-glow">
+            <span class="metric-value" data-count="1000" data-suffix="+">1,000+</span>
             <span class="metric-label">Websites Troubleshot</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-value">400+</span>
+          <div class="metric-item card-glow">
+            <span class="metric-value" data-count="400" data-suffix="+">400+</span>
             <span class="metric-label">5-Star Fiverr Reviews</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-value">+20%</span>
-            <span class="metric-label">Campaign Conversion Lift</span>
           </div>
         </div>
       </div>
@@ -192,23 +197,6 @@
                 <li>Performing weekly application management and server health checks to maintain reliability.</li>
                 <li>Working with REST APIs, Swagger API, Microsoft SQL Server (SSMS), and data integrations to support customer implementations.</li>
                 <li>Providing end-to-end support for user queries across the FMP360 SaaS platform.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="timeline-item reveal">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="card timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="job-title">WordPress &amp; Shopify Developer</h3>
-                  <p class="job-company">Multiloop Software Solutions <span class="job-location">· Part-time</span></p>
-                </div>
-                <span class="job-date">Aug 2020 – Present</span>
-              </div>
-              <ul class="job-bullets">
-                <li>Building, customizing, and troubleshooting WordPress and Shopify storefronts backed by MariaDB.</li>
-                <li>Solving front-end, plugin, performance, and theme issues to keep client stores reliable and fast.</li>
               </ul>
             </div>
           </article>

@@ -47,10 +47,19 @@
       projectCards.forEach(function (card) {
         if (filter === 'all') {
           card.classList.remove('hidden');
+          card.classList.remove('filter-enter');
+          void card.offsetWidth;
+          card.classList.add('filter-enter');
           return;
         }
         const categories = (card.getAttribute('data-categories') || '').split(/\s+/);
-        card.classList.toggle('hidden', !categories.includes(filter));
+        const match = categories.includes(filter);
+        card.classList.toggle('hidden', !match);
+        if (match) {
+          card.classList.remove('filter-enter');
+          void card.offsetWidth;
+          card.classList.add('filter-enter');
+        }
       });
     });
   });
@@ -78,8 +87,15 @@
     });
   }
 
-  // Reveal on Scroll
+  // Staggered Reveal on Scroll
   const revealEls = document.querySelectorAll('.reveal');
+  const staggerGroups = document.querySelectorAll('.timeline, .projects-grid, .skills-grid, .edu-grid, .metrics-bar');
+  staggerGroups.forEach(function (group) {
+    group.querySelectorAll(':scope > .reveal').forEach(function (item, idx) {
+      item.style.setProperty('--reveal-delay', Math.min(idx * 75, 360) + 'ms');
+    });
+  });
+
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const revealObserver = new IntersectionObserver(
       function (entries, observer) {
@@ -99,6 +115,123 @@
   } else {
     revealEls.forEach(function (el) {
       el.classList.add('visible');
+    });
+  }
+
+  // Scroll Progress Bar & Sticky Header Elevation
+  const progressBar = document.getElementById('scroll-progress');
+  const siteHeader = document.querySelector('.site-header');
+  function updateScrollUI() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      progressBar.style.width = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) + '%';
+    }
+    if (siteHeader) {
+      siteHeader.classList.toggle('scrolled', scrollTop > 16);
+    }
+  }
+  window.addEventListener('scroll', function () {
+    window.requestAnimationFrame(updateScrollUI);
+  }, { passive: true });
+  updateScrollUI();
+
+  // Subtle Typewriter Cycle in Hero Role
+  const typedEl = document.getElementById('typed-role');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typedEl && !reducedMotion) {
+    const words = (typedEl.getAttribute('data-words') || '').split(',').filter(Boolean);
+    if (words.length > 1) {
+      let wordIdx = 0;
+      let charIdx = words[0].length;
+      let deleting = true;
+
+      function tickType() {
+        const word = words[wordIdx];
+        if (deleting) {
+          charIdx--;
+          typedEl.textContent = word.slice(0, charIdx);
+          if (charIdx <= 0) {
+            deleting = false;
+            wordIdx = (wordIdx + 1) % words.length;
+            setTimeout(tickType, 320);
+            return;
+          }
+          setTimeout(tickType, 38);
+        } else {
+          charIdx++;
+          typedEl.textContent = word.slice(0, charIdx);
+          if (charIdx >= word.length) {
+            deleting = true;
+            setTimeout(tickType, 2200);
+            return;
+          }
+          setTimeout(tickType, 68);
+        }
+      }
+      setTimeout(tickType, 2200);
+    }
+  }
+
+  // Animated Metric Count-Up
+  const metricValues = document.querySelectorAll('.metric-value[data-count]');
+  if (metricValues.length && 'IntersectionObserver' in window && !reducedMotion) {
+    const countObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 1100;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = Math.round(target * eased);
+          el.textContent = val.toLocaleString() + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+
+    metricValues.forEach(function (el) {
+      countObserver.observe(el);
+    });
+  }
+
+  // Interactive Cursor Spotlight & Subtle 3D Tilt on Cards
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (supportsHover && !reducedMotion) {
+    const interactiveCards = document.querySelectorAll('.card');
+    interactiveCards.forEach(function (card) {
+      const canTilt = card.classList.contains('project-card') || card.classList.contains('skill-card') || card.classList.contains('edu-card');
+
+      card.addEventListener('mousemove', function (e) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', x + 'px');
+        card.style.setProperty('--mouse-y', y + 'px');
+
+        if (canTilt) {
+          const rx = ((y - rect.height / 2) / (rect.height / 2)) * -3;
+          const ry = ((x - rect.width / 2) / (rect.width / 2)) * 3;
+          card.classList.add('tilt-active');
+          card.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+        }
+      });
+
+      card.addEventListener('mouseleave', function () {
+        if (canTilt) {
+          card.style.transform = '';
+          card.classList.remove('tilt-active');
+        }
+      });
     });
   }
 
