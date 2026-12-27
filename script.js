@@ -241,29 +241,42 @@
     });
   }
 
-  // Interactive Cursor Spotlight & Subtle 3D Tilt on Cards
+  // Interactive Cursor Spotlight & Subtle 3D Tilt on Cards (rAF-throttled)
   const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (supportsHover && !reducedMotion) {
     const interactiveCards = document.querySelectorAll('.card');
     interactiveCards.forEach(function (card) {
       const canTilt = card.classList.contains('project-card') || card.classList.contains('skill-card') || card.classList.contains('edu-card');
+      let cardRaf = null;
+      let lastX = 0;
+      let lastY = 0;
 
-      card.addEventListener('mousemove', function (e) {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', x + 'px');
-        card.style.setProperty('--mouse-y', y + 'px');
+      card.addEventListener('pointermove', function (e) {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (cardRaf) return;
+        cardRaf = requestAnimationFrame(function () {
+          cardRaf = null;
+          const rect = card.getBoundingClientRect();
+          const x = lastX - rect.left;
+          const y = lastY - rect.top;
+          card.style.setProperty('--mouse-x', x.toFixed(1) + 'px');
+          card.style.setProperty('--mouse-y', y.toFixed(1) + 'px');
 
-        if (canTilt) {
-          const rx = ((y - rect.height / 2) / (rect.height / 2)) * -3;
-          const ry = ((x - rect.width / 2) / (rect.width / 2)) * 3;
-          card.classList.add('tilt-active');
-          card.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+          if (canTilt) {
+            const rx = ((y - rect.height / 2) / (rect.height / 2)) * -3;
+            const ry = ((x - rect.width / 2) / (rect.width / 2)) * 3;
+            card.classList.add('tilt-active');
+            card.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+          }
+        });
+      }, { passive: true });
+
+      card.addEventListener('pointerleave', function () {
+        if (cardRaf) {
+          cancelAnimationFrame(cardRaf);
+          cardRaf = null;
         }
-      });
-
-      card.addEventListener('mouseleave', function () {
         if (canTilt) {
           card.style.transform = '';
           card.classList.remove('tilt-active');
@@ -272,30 +285,44 @@
     });
   }
 
-  // Custom Cursor, Ambient Page Spotlight & Click Effects (desktop fine pointers)
+  // Custom Cursor, Ambient Page Spotlight & Click Effects (GPU-composited)
   const cursorDot = document.getElementById('cursor-dot');
   const cursorRing = document.getElementById('cursor-ring');
   const pageSpotlight = document.getElementById('page-spotlight');
 
   if (supportsHover && !reducedMotion && cursorDot && cursorRing) {
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
+    let mouseX = -9999;
+    let mouseY = -9999;
+    let ringX = -9999;
+    let ringY = -9999;
+    let ringScale = 1;
+    let targetScale = 1;
+    let isHovering = false;
+    let isClicking = false;
     let visible = false;
+    let dotRaf = null;
 
     document.body.classList.add('custom-cursor-enabled');
 
-    window.addEventListener('mousemove', function (e) {
+    function updateTargetScale() {
+      if (isClicking) targetScale = 0.76;
+      else if (isHovering) targetScale = 1.5;
+      else targetScale = 1;
+    }
+
+    function applyInstantPosition() {
+      dotRaf = null;
+      const transform = 'translate3d(' + mouseX.toFixed(1) + 'px, ' + mouseY.toFixed(1) + 'px, 0) translate(-50%, -50%)';
+      cursorDot.style.transform = transform;
+      if (pageSpotlight) {
+        pageSpotlight.style.transform = transform;
+      }
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       mouseX = e.clientX;
       mouseY = e.clientY;
-      cursorDot.style.left = mouseX + 'px';
-      cursorDot.style.top = mouseY + 'px';
-
-      if (pageSpotlight) {
-        pageSpotlight.style.setProperty('--page-x', mouseX + 'px');
-        pageSpotlight.style.setProperty('--page-y', mouseY + 'px');
-      }
 
       if (!visible) {
         visible = true;
@@ -303,44 +330,67 @@
         ringY = mouseY;
         cursorDot.style.opacity = '1';
         cursorRing.style.opacity = '1';
+        if (pageSpotlight) pageSpotlight.style.opacity = '1';
+      }
+
+      if (!dotRaf) {
+        dotRaf = requestAnimationFrame(applyInstantPosition);
       }
     }, { passive: true });
 
-    document.addEventListener('mouseleave', function () {
+    function hideCursor() {
       visible = false;
+      isHovering = false;
+      isClicking = false;
+      updateTargetScale();
       cursorDot.style.opacity = '0';
       cursorRing.style.opacity = '0';
-    });
+      cursorRing.classList.remove('hovering');
+      if (pageSpotlight) pageSpotlight.style.opacity = '0';
+    }
+
+    document.documentElement.addEventListener('pointerleave', hideCursor);
+    window.addEventListener('blur', hideCursor);
 
     function animateRing() {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      cursorRing.style.left = ringX + 'px';
-      cursorRing.style.top = ringY + 'px';
+      if (visible) {
+        ringX += (mouseX - ringX) * 0.22;
+        ringY += (mouseY - ringY) * 0.22;
+        ringScale += (targetScale - ringScale) * 0.22;
+        cursorRing.style.transform =
+          'translate3d(' + ringX.toFixed(1) + 'px, ' + ringY.toFixed(1) + 'px, 0) translate(-50%, -50%) scale(' + ringScale.toFixed(3) + ')';
+      }
       requestAnimationFrame(animateRing);
     }
     requestAnimationFrame(animateRing);
 
-    // Expand ring on interactive elements
+    // Smooth scale on interactive elements without layout reflow
     const interactiveSelector = 'a, button, .card, .tag, .filter-btn, .carousel-btn, .carousel-dot, .t-chip';
-    document.addEventListener('mouseover', function (e) {
-      if (e.target.closest(interactiveSelector)) {
+    document.addEventListener('pointerover', function (e) {
+      if (e.target.closest && e.target.closest(interactiveSelector)) {
+        isHovering = true;
         cursorRing.classList.add('hovering');
+        updateTargetScale();
       }
-    });
-    document.addEventListener('mouseout', function (e) {
-      if (e.target.closest(interactiveSelector)) {
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) {
+      const leaving = e.target.closest && e.target.closest(interactiveSelector);
+      if (leaving && (!e.relatedTarget || !e.relatedTarget.closest || e.relatedTarget.closest(interactiveSelector) !== leaving)) {
+        isHovering = false;
         cursorRing.classList.remove('hovering');
+        updateTargetScale();
       }
-    });
+    }, { passive: true });
 
     // Click press + ripple + micro-spark burst
-    window.addEventListener('mousedown', function () {
-      cursorRing.classList.add('clicking');
-    });
-    window.addEventListener('mouseup', function () {
-      cursorRing.classList.remove('clicking');
-    });
+    window.addEventListener('pointerdown', function () {
+      isClicking = true;
+      updateTargetScale();
+    }, { passive: true });
+    window.addEventListener('pointerup', function () {
+      isClicking = false;
+      updateTargetScale();
+    }, { passive: true });
 
     window.addEventListener('click', function (e) {
       const ripple = document.createElement('span');
@@ -367,13 +417,13 @@
 
     // Subtle Magnetic Pull on Primary Buttons
     document.querySelectorAll('.btn, .carousel-btn').forEach(function (btn) {
-      btn.addEventListener('mousemove', function (e) {
+      btn.addEventListener('pointermove', function (e) {
         const rect = btn.getBoundingClientRect();
         const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
         const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
-        btn.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
-      });
-      btn.addEventListener('mouseleave', function () {
+        btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+      }, { passive: true });
+      btn.addEventListener('pointerleave', function () {
         btn.style.transform = '';
       });
     });
