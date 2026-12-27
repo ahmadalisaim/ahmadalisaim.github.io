@@ -6,13 +6,13 @@ A clean, responsive, zero-build personal portfolio website showcasing my experie
 
 ## Sections
 
-- **About / Hero**: Introduction, location (Utrecht, Netherlands), social links, and key career highlights
-- **Work Experience**: Timeline covering Gomocha (`Feb 2023 – Present`), dEngage (`Dec 2020 – Jul 2024`), Tech Demons (`Mar 2020 – Oct 2020`), and Freelance Web Development (Fiverr Level 2 Seller)
-- **Featured Projects**: Filterable showcase (`All`, `GitHub`, `Web & API`, `ML & Mobile`)
-- **Technical & Soft Skills**: Grouped by Databases & APIs, Web & Scripting, Support/Infra/Monitoring, and Soft Skills
+- **About / Hero**: Interactive network node-mesh canvas, typewriter role switcher, live Utrecht local clock badge, animated count-up metrics, and an interactive mini-terminal (`ahmad@utrecht:~$`)
+- **Work Experience**: Scroll-drawn animated timeline with company monograms and per-role tech pills covering Gomocha (`Feb 2023 – Present`), dEngage (`Dec 2020 – Jul 2024`), Tech Demons (`Mar 2020 – Oct 2020`), and Freelance Web Development (Fiverr Level 2 Seller)
+- **Featured Projects**: Live GitHub stats & language bar, coded UI preview cards, filterable showcase (`All`, `GitHub`, `Web & API`, `ML & Mobile`), and clickable project detail modal
+- **Technical & Soft Skills**: Interactive skill tags — clicking any skill highlights matching roles in Experience and Featured Projects
 - **Education, Certifications & Recognition**: B.S. in Computer Software Engineering (NUML), Siemens ProductCERT Hall of Thanks, HackerRank SQL Certificate (`715d1057a9bb`), B ICON volunteering, languages, and interests
-- **Recommendations**: All 9 received LinkedIn recommendations from colleagues, managers, and clients with direct links to verify on LinkedIn
-- **Contact**: Email (with one-click copy), LinkedIn, GitHub, and location
+- **Recommendations**: Interactive carousel of all 9 received LinkedIn recommendations with local profile avatars
+- **Contact & UX Polish**: Interactive contact form, `Ctrl+K` command palette, custom color-accent switcher, custom cursor with click ripple/sparks, and toast notifications
 
 ## Featured Projects
 
