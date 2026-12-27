@@ -1,6 +1,21 @@
 (function () {
   'use strict';
 
+  // Toast Notification System
+  const toastContainer = document.getElementById('toast-container');
+  function showToast(message) {
+    if (!toastContainer || !message) return;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = '<span class="toast-dot" aria-hidden="true"></span><span></span>';
+    toast.querySelector('span:last-child').textContent = message;
+    toastContainer.appendChild(toast);
+    setTimeout(function () {
+      toast.classList.add('leaving');
+      setTimeout(function () { toast.remove(); }, 240);
+    }, 3000);
+  }
+
   // Theme Toggle
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
@@ -9,7 +24,29 @@
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
+      showToast('Switched to ' + (next === 'dark' ? 'Dark' : 'Light') + ' mode');
     });
+  }
+
+  // Live Utrecht Clock in Avatar Status Card
+  const clockEl = document.getElementById('utrecht-clock');
+  if (clockEl) {
+    function updateClock() {
+      try {
+        const now = new Date();
+        const formatted = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Amsterdam',
+          hour: '2-digit',
+          minute: '2-digit',
+          timeZoneName: 'short'
+        }).format(now);
+        clockEl.textContent = formatted;
+      } catch (e) {
+        clockEl.textContent = 'CET';
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
   }
 
   // Mobile Menu Drawer
@@ -285,7 +322,7 @@
     requestAnimationFrame(animateRing);
 
     // Expand ring on interactive elements
-    const interactiveSelector = 'a, button, .card, .tag, .filter-btn, .carousel-btn, .carousel-dot';
+    const interactiveSelector = 'a, button, .card, .tag, .filter-btn, .carousel-btn, .carousel-dot, .t-chip';
     document.addEventListener('mouseover', function (e) {
       if (e.target.closest(interactiveSelector)) {
         cursorRing.classList.add('hovering');
@@ -339,6 +376,616 @@
       btn.addEventListener('mouseleave', function () {
         btn.style.transform = '';
       });
+    });
+  }
+
+  // Hero Interactive Network/Node Mesh Canvas
+  const heroCanvas = document.getElementById('hero-canvas');
+  if (heroCanvas && !reducedMotion) {
+    const ctx = heroCanvas.getContext('2d');
+    const heroSection = document.getElementById('about');
+    let width = 0;
+    let height = 0;
+    let nodes = [];
+    let pointer = { x: -9999, y: -9999, active: false };
+    let rafId = null;
+
+    function getAccentRgb() {
+      const hex = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      const match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      if (!match) return '15, 118, 110';
+      return parseInt(match[1], 16) + ', ' + parseInt(match[2], 16) + ', ' + parseInt(match[3], 16);
+    }
+
+    function initCanvas() {
+      if (!heroSection) return;
+      const rect = heroSection.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      heroCanvas.width = Math.floor(width * dpr);
+      heroCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = width < 640 ? 24 : 44;
+      nodes = [];
+      for (let i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: 1.5 + Math.random() * 1.4
+        });
+      }
+    }
+
+    function drawMesh() {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(drawMesh);
+        return;
+      }
+      ctx.clearRect(0, 0, width, height);
+      const rgb = getAccentRgb();
+      const maxDist = 135;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + rgb + ', 0.42)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d = Math.hypot(dx, dy);
+          if (d < maxDist) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = 'rgba(' + rgb + ', ' + ((1 - d / maxDist) * 0.22).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        if (pointer.active) {
+          const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+          if (pd < 165) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = 'rgba(' + rgb + ', ' + ((1 - pd / 165) * 0.38).toFixed(3) + ')';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        }
+      }
+      rafId = requestAnimationFrame(drawMesh);
+    }
+
+    if (heroSection) {
+      heroSection.addEventListener('mousemove', function (e) {
+        const rect = heroSection.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.active = true;
+      }, { passive: true });
+      heroSection.addEventListener('mouseleave', function () {
+        pointer.active = false;
+      });
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    if (!rafId) rafId = requestAnimationFrame(drawMesh);
+  }
+
+  // Scroll-Drawn Experience Timeline
+  const expTimeline = document.getElementById('experience-timeline');
+  const timelineProgress = document.getElementById('timeline-progress');
+  const timelineItems = expTimeline ? Array.from(expTimeline.querySelectorAll('.timeline-item')) : [];
+
+  if (expTimeline && timelineProgress && timelineItems.length) {
+    function updateTimelineProgress() {
+      const rect = expTimeline.getBoundingClientRect();
+      const triggerY = window.innerHeight * 0.62;
+      const total = Math.max(1, rect.height - 20);
+      const filled = Math.min(total, Math.max(0, triggerY - rect.top));
+      const pct = (filled / total) * 100;
+      timelineProgress.style.height = pct.toFixed(1) + '%';
+
+      timelineItems.forEach(function (item) {
+        const itemRect = item.getBoundingClientRect();
+        item.classList.toggle('reached', itemRect.top + 32 <= triggerY);
+      });
+    }
+    window.addEventListener('scroll', function () {
+      window.requestAnimationFrame(updateTimelineProgress);
+    }, { passive: true });
+    window.addEventListener('resize', updateTimelineProgress);
+    updateTimelineProgress();
+  }
+
+  // Interactive Mini-Terminal Widget
+  const terminalWidget = document.getElementById('terminal');
+  const terminalToggle = document.getElementById('terminal-toggle');
+  const terminalOutput = document.getElementById('terminal-output');
+  const terminalForm = document.getElementById('terminal-form');
+  const terminalInput = document.getElementById('terminal-input');
+
+  if (terminalWidget && terminalOutput && terminalForm && terminalInput) {
+    const history = [];
+    let historyIdx = -1;
+    const validCommands = ['help', 'whoami', 'skills', 'experience', 'projects', 'contact', 'theme', 'accent', 'ping', 'date', 'clear'];
+
+    if (terminalToggle) {
+      terminalToggle.addEventListener('click', function () {
+        const collapsed = terminalWidget.classList.toggle('collapsed');
+        terminalToggle.textContent = collapsed ? 'Expand' : 'Minimize';
+        terminalToggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+    }
+
+    function appendTerminalLine(html) {
+      const line = document.createElement('div');
+      line.className = 't-line';
+      line.innerHTML = html;
+      terminalOutput.appendChild(line);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    function runTerminalCommand(raw) {
+      const trimmed = (raw || '').trim();
+      if (!trimmed) return;
+      history.unshift(trimmed);
+      historyIdx = -1;
+
+      const safeRaw = trimmed.replace(/[<>&"]/g, '');
+      appendTerminalLine('<span class="t-accent">ahmad@utrecht:~$</span> <span class="t-cmd">' + safeRaw + '</span>');
+
+      const parts = trimmed.toLowerCase().split(/\s+/);
+      const cmd = parts[0];
+      const arg = parts[1];
+
+      switch (cmd) {
+        case 'help':
+          appendTerminalLine('Available commands: <span class="t-cmd">whoami</span>, <span class="t-cmd">skills</span>, <span class="t-cmd">experience</span>, <span class="t-cmd">projects</span>, <span class="t-cmd">contact</span>, <span class="t-cmd">theme</span>, <span class="t-cmd">accent &lt;teal|blue|emerald|amber&gt;</span>, <span class="t-cmd">ping</span>, <span class="t-cmd">date</span>, <span class="t-cmd">clear</span>');
+          break;
+        case 'whoami':
+          appendTerminalLine('<span class="t-accent">Ahmad Ali Saim</span> — Technical Support Engineer @ Gomocha (Utrecht, NL).\n6+ yrs in SaaS support, SQL/PostgreSQL/MSSQL, REST APIs, and full-stack web dev.');
+          break;
+        case 'skills':
+          appendTerminalLine('Core stack: <span class="t-accent">SQL</span> (PostgreSQL, MSSQL, MySQL), <span class="t-accent">REST/Swagger APIs</span>, <span class="t-accent">JavaScript/Node.js</span>, Python, PHP, WordPress, Zoho Desk, Jira, Graylog, Zabbix.');
+          break;
+        case 'experience':
+          appendTerminalLine('• Technical Support Engineer @ Gomocha (2023 – Present)\n• Technical Services & HTML Support Manager @ dEngage (2020 – 2024)\n• Web Developer & Support Engineer @ Tech Demons (2020)\n• Freelance Web Dev & Support @ Fiverr Level 2 (2018 – Present, 400+ 5★)');
+          break;
+        case 'projects':
+          appendTerminalLine('• <span class="t-accent">Distraction Control</span> — Chrome MV3 extension (click-to-hide & auto-hide)\n• <span class="t-accent">Hotels Data Scraper</span> — Python CSV/XLSX scraper\n• <span class="t-accent">Weather Forecast App</span> — Vanilla JS live forecast\n• <span class="t-accent">Crypto News API</span> — Node.js + Cheerio REST API\n• <span class="t-accent">Smart Eye Care System</span> — Android + ML diagnosis FYP');
+          break;
+        case 'contact':
+          appendTerminalLine('Email: <span class="t-accent">ahmadalisaim@outlook.com</span> · Location: Utrecht, Netherlands\nGitHub: github.com/ahmadalisaim · LinkedIn: linkedin.com/in/ahmadalisaim');
+          break;
+        case 'theme':
+          if (themeToggle) themeToggle.click();
+          appendTerminalLine('Toggled theme to <span class="t-accent">' + document.documentElement.getAttribute('data-theme') + '</span>.');
+          break;
+        case 'accent':
+          if (['teal', 'blue', 'emerald', 'amber'].includes(arg)) {
+            setAccent(arg, true);
+            appendTerminalLine('Accent palette set to <span class="t-accent">' + arg + '</span>.');
+          } else {
+            appendTerminalLine('Usage: <span class="t-cmd">accent teal | blue | emerald | amber</span>');
+          }
+          break;
+        case 'ping':
+          appendTerminalLine('PONG from utrecht.nl (status: 200 OK · latency: 14ms · open to connect)');
+          break;
+        case 'date':
+          appendTerminalLine('Utrecht local time: <span class="t-accent">' + (clockEl ? clockEl.textContent : new Date().toLocaleTimeString()) + '</span>');
+          break;
+        case 'clear':
+          terminalOutput.innerHTML = '';
+          break;
+        default:
+          appendTerminalLine('<span class="t-muted">Command not found:</span> ' + safeRaw + '. Type <span class="t-cmd">help</span> to see available commands.');
+      }
+    }
+
+    terminalForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      runTerminalCommand(terminalInput.value);
+      terminalInput.value = '';
+    });
+
+    terminalInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' && history.length) {
+        e.preventDefault();
+        historyIdx = Math.min(history.length - 1, historyIdx + 1);
+        terminalInput.value = history[historyIdx];
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        historyIdx = Math.max(-1, historyIdx - 1);
+        terminalInput.value = historyIdx === -1 ? '' : history[historyIdx];
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const val = terminalInput.value.trim().toLowerCase();
+        const match = validCommands.find(function (c) { return c.startsWith(val); });
+        if (match) terminalInput.value = match;
+      }
+    });
+
+    terminalWidget.querySelectorAll('.t-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        runTerminalCommand(chip.getAttribute('data-cmd'));
+      });
+    });
+  }
+
+  // Live GitHub Stats & Language Bar (cached 1hr in localStorage)
+  (function loadGitHubStats() {
+    const publicEl = document.getElementById('gh-public-repos');
+    const ownEl = document.getElementById('gh-own-repos');
+    const lastPushEl = document.getElementById('gh-last-push');
+    const langBarEl = document.getElementById('gh-lang-bar');
+    const langLegendEl = document.getElementById('gh-lang-legend');
+    const livePillEl = document.getElementById('gh-live-pill');
+
+    if (!publicEl || !langBarEl) return;
+
+    const langColors = {
+      JavaScript: '#f1e05a',
+      HTML: '#e34c26',
+      Python: '#3572A5',
+      CSS: '#563d7c',
+      Java: '#b07219',
+      PHP: '#4F5D95',
+      Rust: '#dea584',
+      TypeScript: '#3178c6'
+    };
+
+    function formatRelativeDate(iso) {
+      if (!iso) return 'Recent';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return 'Recent';
+      return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    }
+
+    function applyData(data) {
+      if (!data || !data.user || !Array.isArray(data.repos)) return;
+      const ownRepos = data.repos.filter(function (r) { return !r.fork; });
+      publicEl.textContent = String(data.user.public_repos || data.repos.length);
+      if (ownEl) ownEl.textContent = String(ownRepos.length);
+
+      const sortedByPush = ownRepos.slice().sort(function (a, b) {
+        return new Date(b.pushed_at) - new Date(a.pushed_at);
+      });
+      if (lastPushEl && sortedByPush[0]) {
+        lastPushEl.textContent = formatRelativeDate(sortedByPush[0].pushed_at);
+      }
+
+      // Update per-repo meta chips on project cards
+      data.repos.forEach(function (repo) {
+        const chip = document.querySelector('[data-repo-meta="' + repo.name + '"]');
+        if (chip) {
+          const parts = [];
+          if (repo.stargazers_count > 0) parts.push('★ ' + repo.stargazers_count);
+          if (repo.pushed_at) parts.push(formatRelativeDate(repo.pushed_at));
+          chip.textContent = parts.join(' · ');
+        }
+      });
+
+      // Language distribution across non-fork repos
+      const counts = {};
+      let total = 0;
+      ownRepos.forEach(function (r) {
+        if (r.language) {
+          counts[r.language] = (counts[r.language] || 0) + 1;
+          total++;
+        }
+      });
+
+      if (total > 0) {
+        const sortedLangs = Object.keys(counts)
+          .map(function (k) { return { name: k, pct: Math.round((counts[k] / total) * 100) }; })
+          .sort(function (a, b) { return b.pct - a.pct; })
+          .slice(0, 5);
+
+        langBarEl.innerHTML = '';
+        langLegendEl.innerHTML = '';
+        sortedLangs.forEach(function (lang) {
+          const color = langColors[lang.name] || '#2dd4bf';
+          const barSeg = document.createElement('span');
+          barSeg.style.width = Math.max(lang.pct, 6) + '%';
+          barSeg.style.background = color;
+          barSeg.title = lang.name + ' (' + lang.pct + '%)';
+          langBarEl.appendChild(barSeg);
+
+          const leg = document.createElement('span');
+          leg.innerHTML = '<i style="background:' + color + '"></i>' + lang.name + ' ' + lang.pct + '%';
+          langLegendEl.appendChild(leg);
+        });
+      }
+      if (livePillEl) livePillEl.textContent = 'Synced';
+    }
+
+    const cacheKey = 'gh_stats_v1';
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (cached && Date.now() - cached.ts < 3600000) {
+        applyData(cached.data);
+        return;
+      }
+    } catch (e) {
+      // Ignore cache read error
+    }
+
+    Promise.all([
+      fetch('https://api.github.com/users/ahmadalisaim').then(function (r) { return r.ok ? r.json() : null; }),
+      fetch('https://api.github.com/users/ahmadalisaim/repos?per_page=100').then(function (r) { return r.ok ? r.json() : null; })
+    ])
+      .then(function (results) {
+        if (results[0] && Array.isArray(results[1])) {
+          const payload = { user: results[0], repos: results[1] };
+          applyData(payload);
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: payload }));
+          } catch (e) {
+            // Ignore storage quota error
+          }
+        }
+      })
+      .catch(function () {
+        if (livePillEl) livePillEl.textContent = 'Snapshot';
+      });
+  })();
+
+  // Project Detail Modal
+  const pmBackdrop = document.getElementById('project-modal-backdrop');
+  const pmClose = document.getElementById('pm-close');
+  const pmBadge = document.getElementById('pm-badge');
+  const pmPreview = document.getElementById('pm-preview');
+  const pmTitle = document.getElementById('pm-title');
+  const pmSummary = document.getElementById('pm-summary');
+  const pmHighlights = document.getElementById('pm-highlights');
+  const pmTags = document.getElementById('pm-tags');
+  const pmActions = document.getElementById('pm-actions');
+
+  const projectDetails = {
+    'distraction-control': {
+      badge: 'Featured Extension',
+      title: 'Distraction Control',
+      summary: 'A Manifest V3 Chrome extension inspired by iOS Safari\'s Hide Distracting Items feature. Click to dissolve annoying overlays or enable Auto-Hide for cookie banners, modals, chat widgets, and ad redirects.',
+      highlights: [
+        'Click-to-Hide Picker Mode with Shadow DOM isolation, Parent ↑ container expansion, Shift+Click instant hide, and particle dissolve animation.',
+        'Auto-Hide Popups engine covering major cookie consent frameworks (OneTrust, Cookiebot, Quantcast, Didomi, Klaro) and chat widgets.',
+        'Early document_start redirect guard blocking popunder/new-tab ad redirects and automatic scroll-lock recovery.',
+        'Per-site CSS persistence across reloads with one-click Undo (Ctrl+Z) and selective restore.'
+      ],
+      tags: ['JavaScript', 'Chrome Manifest V3', 'Shadow DOM', 'CSS3', 'Service Workers'],
+      live: 'https://ahmadalisaim.github.io/Distraction-Control/',
+      github: 'https://github.com/ahmadalisaim/Distraction-Control'
+    },
+    'hotels-scraper': {
+      badge: 'GitHub Repo',
+      title: 'Hotels Data Scraper',
+      summary: 'A lightweight Python web-scraping automation script that collects structured hotel listings and exports ready-to-analyze tabular data into CSV and Excel files.',
+      highlights: [
+        'Extracts structured hotel metadata (names, ratings, pricing, details) automatically via Python.',
+        'Exports clean datasets into both hotels_list.csv and hotels_list.xlsx formats.',
+        'Simple single-command execution designed for quick data collection workflows.'
+      ],
+      tags: ['Python', 'Web Scraping', 'CSV', 'Excel / XLSX'],
+      github: 'https://github.com/ahmadalisaim/python-data-scrap'
+    },
+    'weather-app': {
+      badge: 'Live Demo',
+      title: 'Weather Forecast App',
+      summary: 'Responsive browser weather application displaying live conditions and forecasts using vanilla JavaScript, semantic HTML5, and custom CSS3.',
+      highlights: [
+        'Fetches and renders live weather metrics in a clean, distraction-free UI.',
+        'Zero-framework vanilla JavaScript architecture for fast page loads.',
+        'Deployed live on Netlify with mobile-friendly responsive layout.'
+      ],
+      tags: ['JavaScript', 'HTML5', 'CSS3', 'Weather API', 'Netlify'],
+      live: 'https://currentweatherforecast.netlify.app/',
+      github: 'https://github.com/ahmadalisaim/weather-app'
+    },
+    'crypto-news-api': {
+      badge: 'API Project',
+      title: 'Crypto News API',
+      summary: 'RESTful JSON API aggregating real-time Bitcoin and cryptocurrency news from multiple web publications into one consistent JSON feed.',
+      highlights: [
+        'Built with Node.js, Axios, and Cheerio for fast server-side HTML scraping and parsing.',
+        'Normalizes multi-source crypto headlines and article URLs into clean JSON responses.',
+        'Deployed on Heroku cloud hosting for external API consumption.'
+      ],
+      tags: ['Node.js', 'Axios', 'Cheerio', 'REST API', 'JSON', 'Heroku']
+    },
+    'smart-eye-care': {
+      badge: 'Final Year Project',
+      title: 'Smart Eye Care System',
+      summary: 'Four-person university final-year project developing an Android application powered by supervised machine learning to help screen for five major eye conditions.',
+      highlights: [
+        'Targets Glaucoma, Cataracts, Diabetic Retinopathy, Leukocoria, and Retinoblastoma detection.',
+        'Built modular Android navigation drawer architecture using Java activities.',
+        'Combined supervised ML prediction workflows with a patient-friendly mobile interface.'
+      ],
+      tags: ['Android', 'Java', 'Supervised ML', 'Healthcare Tech'],
+      github: 'https://github.com/ahmadalisaim/Navigation-drawer-FYP'
+    },
+    'ecommerce-platform': {
+      badge: 'Full-Stack Web',
+      title: 'E-Commerce Web Platform',
+      summary: 'Full-stack online storefront built with PHP, HTML5, CSS3, and JavaScript, backed by a relational MySQL database hosted via XAMPP.',
+      highlights: [
+        'Implemented dynamic product catalog, cart interactions, and database-driven backend queries.',
+        'Connected PHP server logic to a structured MySQL schema.',
+        'Configured and tested end-to-end on a local XAMPP stack.'
+      ],
+      tags: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'XAMPP']
+    }
+  };
+
+  function closeProjectModal() {
+    if (pmBackdrop) pmBackdrop.hidden = true;
+  }
+
+  function openProjectModal(projectId, cardEl) {
+    const data = projectDetails[projectId];
+    if (!data || !pmBackdrop) return;
+
+    pmBadge.textContent = data.badge;
+    pmTitle.textContent = data.title;
+    pmSummary.textContent = data.summary;
+
+    pmPreview.innerHTML = '';
+    const previewEl = cardEl ? cardEl.querySelector('.project-preview') : null;
+    if (previewEl) {
+      pmPreview.appendChild(previewEl.cloneNode(true));
+    }
+
+    pmHighlights.innerHTML = '';
+    data.highlights.forEach(function (h) {
+      const li = document.createElement('li');
+      li.textContent = h;
+      pmHighlights.appendChild(li);
+    });
+
+    pmTags.innerHTML = '';
+    data.tags.forEach(function (t) {
+      const span = document.createElement('span');
+      span.className = 'tag';
+      span.textContent = t;
+      pmTags.appendChild(span);
+    });
+
+    pmActions.innerHTML = '';
+    if (data.live) {
+      const a = document.createElement('a');
+      a.href = data.live;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'btn btn-primary';
+      a.textContent = 'Open Live Site ↗';
+      pmActions.appendChild(a);
+    }
+    if (data.github) {
+      const a = document.createElement('a');
+      a.href = data.github;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = data.live ? 'btn btn-secondary' : 'btn btn-primary';
+      a.textContent = 'View Source on GitHub ↗';
+      pmActions.appendChild(a);
+    }
+
+    pmBackdrop.hidden = false;
+    if (pmClose) pmClose.focus();
+  }
+
+  if (pmBackdrop) {
+    projectCards.forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        const pid = card.getAttribute('data-project-id');
+        if (pid) openProjectModal(pid, card);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (e.target.closest('a')) return;
+          e.preventDefault();
+          const pid = card.getAttribute('data-project-id');
+          if (pid) openProjectModal(pid, card);
+        }
+      });
+    });
+
+    if (pmClose) pmClose.addEventListener('click', closeProjectModal);
+    pmBackdrop.addEventListener('click', function (e) {
+      if (e.target === pmBackdrop) closeProjectModal();
+    });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !pmBackdrop.hidden) closeProjectModal();
+    });
+  }
+
+  // Cross-Linked Interactive Skills (Click to Highlight Experience & Projects)
+  const skillButtons = document.querySelectorAll('.skill-btn');
+  const skillFilterBar = document.getElementById('skill-filter-bar');
+  const skillFilterInfo = document.getElementById('skill-filter-info');
+  const skillClearBtn = document.getElementById('skill-clear');
+  const skillJumpExp = document.getElementById('skill-jump-exp');
+  const skillJumpProj = document.getElementById('skill-jump-proj');
+  let activeSkill = null;
+
+  function clearSkillHighlight() {
+    activeSkill = null;
+    skillButtons.forEach(function (b) { b.classList.remove('active'); });
+    timelineItems.forEach(function (item) { item.classList.remove('skill-matched', 'skill-dimmed'); });
+    projectCards.forEach(function (card) { card.classList.remove('skill-matched', 'skill-dimmed'); });
+    if (skillFilterBar) skillFilterBar.hidden = true;
+  }
+
+  function applySkillHighlight(skillKey, label) {
+    if (activeSkill === skillKey) {
+      clearSkillHighlight();
+      showToast('Cleared skill highlight');
+      return;
+    }
+    activeSkill = skillKey;
+    let roleMatches = 0;
+    let projMatches = 0;
+
+    skillButtons.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-skill') === skillKey);
+    });
+
+    timelineItems.forEach(function (item) {
+      const list = (item.getAttribute('data-skills') || '').toLowerCase().split(',');
+      const hit = list.includes(skillKey);
+      item.classList.toggle('skill-matched', hit);
+      item.classList.toggle('skill-dimmed', !hit);
+      if (hit) roleMatches++;
+    });
+
+    projectCards.forEach(function (card) {
+      const list = (card.getAttribute('data-skills') || '').toLowerCase().split(',');
+      const hit = list.includes(skillKey);
+      card.classList.toggle('skill-matched', hit);
+      card.classList.toggle('skill-dimmed', !hit);
+      if (hit) projMatches++;
+    });
+
+    if (skillFilterBar && skillFilterInfo) {
+      const summary = roleMatches + ' role' + (roleMatches === 1 ? '' : 's') + ', ' + projMatches + ' project' + (projMatches === 1 ? '' : 's');
+      skillFilterInfo.innerHTML = 'Highlighting matches for <strong>' + label + '</strong> (' + summary + ')';
+      if (skillJumpExp) skillJumpExp.style.display = roleMatches ? '' : 'none';
+      if (skillJumpProj) skillJumpProj.style.display = projMatches ? '' : 'none';
+      skillFilterBar.hidden = false;
+    }
+
+    showToast('Highlighted ' + (roleMatches + projMatches) + ' matches for ' + label);
+  }
+
+  skillButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applySkillHighlight(btn.getAttribute('data-skill'), btn.textContent.trim());
+    });
+  });
+
+  if (skillClearBtn) {
+    skillClearBtn.addEventListener('click', function () {
+      clearSkillHighlight();
+      showToast('Cleared skill highlight');
     });
   }
 
@@ -474,15 +1121,18 @@
   const accentMenu = document.getElementById('accent-menu');
   const accentSwatches = document.querySelectorAll('.accent-swatch');
 
-  function setAccent(val) {
+  function setAccent(val, notify) {
     document.documentElement.setAttribute('data-accent', val);
     localStorage.setItem('accent', val);
     accentSwatches.forEach(function (sw) {
       sw.classList.toggle('active', sw.getAttribute('data-accent-val') === val);
     });
+    if (notify) {
+      showToast('Accent color set to ' + val.charAt(0).toUpperCase() + val.slice(1));
+    }
   }
 
-  setAccent(localStorage.getItem('accent') || 'teal');
+  setAccent(localStorage.getItem('accent') || 'teal', false);
 
   if (accentToggle && accentMenu) {
     accentToggle.addEventListener('click', function (e) {
@@ -493,7 +1143,7 @@
 
     accentSwatches.forEach(function (sw) {
       sw.addEventListener('click', function () {
-        setAccent(sw.getAttribute('data-accent-val'));
+        setAccent(sw.getAttribute('data-accent-val'), true);
         accentMenu.classList.remove('open');
         accentToggle.setAttribute('aria-expanded', 'false');
       });
@@ -575,6 +1225,7 @@
       const formatted = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
       statusEl.className = 'form-status success';
       statusEl.innerHTML = 'Opening your email app with a ready draft to <strong>ahmadalisaim@outlook.com</strong>.<br/><button type="button" class="copy-btn form-copy-msg">Copy message</button>';
+      showToast('Email draft ready for ahmadalisaim@outlook.com');
       const copyMsgBtn = statusEl.querySelector('.form-copy-msg');
       if (copyMsgBtn) {
         copyMsgBtn.addEventListener('click', function () {
@@ -585,6 +1236,7 @@
           }
           copyMsgBtn.textContent = 'Message copied!';
           copyMsgBtn.classList.add('copied');
+          showToast('Message copied to clipboard');
         });
       }
     });
@@ -613,10 +1265,18 @@
       { group: 'Projects', label: 'Filter: Web & API', hint: 'web-api', action: function () { jumpAndFilter('web-api'); } },
       { group: 'Projects', label: 'Filter: ML & Mobile', hint: 'ml-mobile', action: function () { jumpAndFilter('ml-mobile'); } },
       { group: 'Theme & Accent', label: 'Toggle Light / Dark Mode', hint: 'theme', action: function () { if (themeToggle) themeToggle.click(); } },
-      { group: 'Theme & Accent', label: 'Accent: Teal', hint: 'default', action: function () { setAccent('teal'); } },
-      { group: 'Theme & Accent', label: 'Accent: Blue', hint: 'color', action: function () { setAccent('blue'); } },
-      { group: 'Theme & Accent', label: 'Accent: Emerald', hint: 'color', action: function () { setAccent('emerald'); } },
-      { group: 'Theme & Accent', label: 'Accent: Amber', hint: 'color', action: function () { setAccent('amber'); } },
+      { group: 'Theme & Accent', label: 'Accent: Teal', hint: 'default', action: function () { setAccent('teal', true); } },
+      { group: 'Theme & Accent', label: 'Accent: Blue', hint: 'color', action: function () { setAccent('blue', true); } },
+      { group: 'Theme & Accent', label: 'Accent: Emerald', hint: 'color', action: function () { setAccent('emerald', true); } },
+      { group: 'Theme & Accent', label: 'Accent: Amber', hint: 'color', action: function () { setAccent('amber', true); } },
+      { group: 'Actions & Links', label: 'Focus Interactive Terminal', hint: 'shell', action: function () {
+        if (terminalWidget) {
+          terminalWidget.classList.remove('collapsed');
+          if (terminalToggle) { terminalToggle.textContent = 'Minimize'; terminalToggle.setAttribute('aria-expanded', 'true'); }
+          terminalWidget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(function () { if (terminalInput) terminalInput.focus(); }, 300);
+        }
+      } },
       { group: 'Actions & Links', label: 'Copy Email Address', hint: 'ahmadalisaim@outlook.com', action: function () { if (copyBtn) copyBtn.click(); else fallbackCopy('ahmadalisaim@outlook.com'); } },
       { group: 'Actions & Links', label: 'Scroll to Top', hint: 'top', action: function () { window.scrollTo({ top: 0, behavior: 'smooth' }); } },
       { group: 'Actions & Links', label: 'Open GitHub Profile', hint: 'external', action: function () { window.open('https://github.com/ahmadalisaim', '_blank', 'noopener,noreferrer'); } },
@@ -746,6 +1406,7 @@
       const showCopied = function () {
         copyBtn.textContent = 'Copied!';
         copyBtn.classList.add('copied');
+        showToast('Email copied: ' + email);
         setTimeout(function () {
           copyBtn.textContent = 'Copy';
           copyBtn.classList.remove('copied');
